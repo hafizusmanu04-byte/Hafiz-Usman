@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Teacher or academy coordinator profile and academy settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name of the teacher or coordinator." },
+        "email": { "type": "string", "description": "Google account email address." },
+        "academyName": { "type": "string", "description": "Name of the academy branch or circle." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "academyName", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "An enrolled Quran academy student with track, halqa, and memorization progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning teacher/admin." },
+        "fullName": { "type": "string", "description": "Student full name." },
+        "guardianName": { "type": "string", "description": "Optional parent or guardian name." },
+        "guardianPhone": { "type": "string", "description": "Optional parent or guardian phone number." },
+        "track": { "type": "string", "enum": ["HIFZ", "NAZRA", "TAJWEED", "QAIDA"], "description": "Quran learning track." },
+        "halqa": { "type": "string", "description": "Class circle or batch name." },
+        "currentJuz": { "type": "integer", "description": "Current Juz number (1-30)." },
+        "currentSurahNumber": { "type": "integer", "description": "Current Surah number (1-114)." },
+        "monthlyFee": { "type": "number", "description": "Monthly tuition fee amount." },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "GRADUATED"], "description": "Enrollment status." },
+        "notes": { "type": "string", "description": "Optional teacher notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "fullName", "track", "halqa", "currentJuz", "currentSurahNumber", "monthlyFee", "status", "createdAt", "updatedAt"]
+    },
+    "RecitationLog": {
+      "title": "RecitationLog",
+      "description": "A daily Sabaq, Sabqi, Manzil, or Tajweed recitation evaluation log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning teacher/admin." },
+        "studentId": { "type": "string", "description": "Referenced student document ID." },
+        "studentName": { "type": "string", "description": "Denormalized student name." },
+        "sessionType": { "type": "string", "enum": ["SABAQ", "SABQI", "MANZIL", "TAJWEED"], "description": "Type of recitation session." },
+        "surahNumber": { "type": "integer", "description": "Surah number (1-114)." },
+        "ayahFrom": { "type": "integer", "description": "Starting ayah number." },
+        "ayahTo": { "type": "integer", "description": "Ending ayah number." },
+        "juzNumber": { "type": "integer", "description": "Juz number (1-30)." },
+        "grade": { "type": "string", "enum": ["MUMTAZ", "JAYYID_JIDDAN", "JAYYID", "NEEDS_REVIEW"], "description": "Recitation quality grade." },
+        "sessionDate": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "notes": { "type": "string", "description": "Optional tajweed or fluency feedback." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "studentId", "studentName", "sessionType", "surahNumber", "ayahFrom", "ayahTo", "juzNumber", "grade", "sessionDate", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance status for a student on a given date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning teacher/admin." },
+        "studentId": { "type": "string", "description": "Referenced student document ID." },
+        "studentName": { "type": "string", "description": "Denormalized student name." },
+        "halqa": { "type": "string", "description": "Denormalized halqa circle." },
+        "sessionDate": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "status": { "type": "string", "enum": ["PRESENT", "LATE", "ABSENT", "EXCUSED"], "description": "Attendance status." },
+        "note": { "type": "string", "description": "Optional attendance remark." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "studentId", "studentName", "halqa", "sessionDate", "status", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Monthly tuition fee payment and billing entry for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owning teacher/admin." },
+        "studentId": { "type": "string", "description": "Referenced student document ID." },
+        "studentName": { "type": "string", "description": "Denormalized student name." },
+        "billingMonth": { "type": "string", "description": "Billing month YYYY-MM." },
+        "amount": { "type": "number", "description": "Fee amount." },
+        "status": { "type": "string", "enum": ["PAID", "PENDING", "PARTIAL", "WAIVED"], "description": "Payment status." },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"], "description": "Payment method." },
+        "note": { "type": "string", "description": "Optional receipt or payment note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "studentId", "studentName", "billingMonth", "amount", "status", "paymentMethod", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner profile and academy settings."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students managed by the signed-in teacher/admin."
+    },
+    "/users/{userId}/recitationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/RecitationLog" },
+      "description": "Quran recitation and Hifz session logs."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed by date and student."
+    },
+    "/users/{userId}/feeRecords/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Monthly tuition fee records."
+    }
+  }
+}

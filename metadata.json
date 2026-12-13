@@ -1,0 +1,6 @@
+{
+  "name": "Al-Huda Quran",
+  "description": "Al-Huda Quran Academy management app for student enrollment, Hifz and Tajweed progress logs, attendance, tuition records, and spreadsheet exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

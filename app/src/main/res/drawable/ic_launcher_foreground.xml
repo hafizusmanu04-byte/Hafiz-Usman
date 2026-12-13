@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 8-pointed Rub el Hizb geometric star in antique gold -->
+    <path
+        android:fillColor="#D9A441"
+        android:pathData="M34,34 L74,34 L74,74 L34,74 Z" />
+    <path
+        android:fillColor="#D9A441"
+        android:pathData="M54,25.7 L82.3,54 L54,82.3 L25.7,54 Z" />
+    <!-- Inner emerald field -->
+    <path
+        android:fillColor="#0E4736"
+        android:pathData="M54,32 A22,22 0 1,1 53.99,32 Z" />
+    <!-- Open Quran book (left page) -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:pathData="M38,44 C43,42 49,43 53,46 L53,65 C49,62 43,61 38,63 Z" />
+    <!-- Open Quran book (right page) -->
+    <path
+        android:fillColor="#F5EFE0"
+        android:pathData="M70,44 C65,42 59,43 55,46 L55,65 C59,62 65,61 70,63 Z" />
+    <!-- Book spine and rihal stand accent -->
+    <path
+        android:fillColor="#E8BE6E"
+        android:pathData="M53,46 L55,46 L55,67 L53,67 Z" />
+    <path
+        android:fillColor="#E8BE6E"
+        android:pathData="M42,67 L54,63 L66,67 L66,69.5 L54,65.5 L42,69.5 Z" />
+</vector>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Al-Huda Quran</string>
+    <string name="academy_arabic_title">أكاديمية الهدى للقرآن</string>
+    <string name="academy_subtitle">Hifz, Nazra, Tajweed &amp; Halqa Management</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_students">Students</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_reports">Fees &amp; Export</string>
+    <string name="empty_students_title">Begin Your Halqa Roster</string>
+    <string name="empty_students_body">Enroll your first student to track Hifz progress, daily attendance, and monthly tuition records in the cloud.</string>
+    <string name="enroll_student">Enroll Student</string>
+    <string name="log_recitation">Log Recitation</string>
+    <string name="export_xlsx">Export Excel (.xlsx)</string>
+    <string name="export_csv">Export CSV</string>
+</resources>
